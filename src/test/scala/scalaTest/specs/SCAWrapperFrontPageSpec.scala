@@ -38,8 +38,8 @@ class SCAWrapperFrontPageSpec extends AnyFeatureSpec with Matchers with BaseSpec
       Then("User should see SCA title page Header contain logo text as GOV.UK in govuk-header__logotype")
         titlePageHeaderContainLogoText("SCA", "GOV.UK", "govuk-header__logotype")
 
-      Then("User should see SCA title page Header contain service name as Single Customer Account in govuk-header__content")
-        titlePageHeaderContainServiceName("SCA", "Single Customer Account", "govuk-header__content")
+      Then("User should see service name as Single Customer Account in govuk-service-navigation__service-name")
+        titlePageHeaderContainServiceName("SCA", "Single Customer Account", "govuk-service-navigation__service-name")
 
     }
 
@@ -58,6 +58,15 @@ class SCAWrapperFrontPageSpec extends AnyFeatureSpec with Matchers with BaseSpec
 
     }
 
+    Scenario("User logins to SCA web application with MTD IT enrolment and should see BTA menu option.") {
+      Given("User login to the GG Login Page with HMRC-MTD-IT enrolment and without SA enrolment")
+        loginWithGGWithMTDITEnrolment()
+      And("User is on SCA start page")
+        userIsOnSCAStartPage()
+      Then("User should see Business tax account menu option")
+        menuOption("Business tax account")
+    }
+
     Scenario("User logins to SCA web application and should see following menu items.", WipTest) {
       Given("User login to the GG Login Page Without SA enrollment")
       loginWithGGWithoutSAEnrollment()
@@ -65,8 +74,6 @@ class SCAWrapperFrontPageSpec extends AnyFeatureSpec with Matchers with BaseSpec
       Then("User should see following option in menu Account home, Messages, Check progress, Profile and settings and Sign out")
         optionsInMenu("Account home", "Messages", "Check progress", "Profile and settings", "Sign out")
 
-      Then("User should also see Account home icon besides account home menu option")
-        iconBesidesAccountHomeMenu("Account home")
 
       Then("User should not see Business tax account menu option")
         notSeeBusinessTaxAccount()

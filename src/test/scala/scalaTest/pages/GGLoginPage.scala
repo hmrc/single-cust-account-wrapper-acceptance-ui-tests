@@ -66,6 +66,18 @@ object GGLoginPage extends BasePage with GGloginPagePaths with SCAStartPagePaths
       .sendKeys(NINumber)
   }
 
+  def selectMTDITEnrolment(): Unit = {
+    Driver.instance
+      .findElement(By.id("enrolment[0].name"))
+      .sendKeys(MTDITEnrolmentKey)
+    Driver.instance
+      .findElement(By.id("input-0-0-name"))
+      .sendKeys(MTDITIdentifierName)
+    Driver.instance
+      .findElement(By.id(identifierValueForPTA))
+      .sendKeys(MTDITId)
+  }
+
   def fillInLogInDetailsForChildBenefit(): Unit = {
   }
 
@@ -89,6 +101,9 @@ object GGLoginPage extends BasePage with GGloginPagePaths with SCAStartPagePaths
   val PTANumber                   = "ER872414B"
   val EnrolmentKey                = "HMRC-PT"
   val IdentifierName              = "NINO"
+  val MTDITEnrolmentKey           = "HMRC-MTD-IT"
+  val MTDITIdentifierName         = "MTDITID"
+  val MTDITId                     = "XAIT00000000001"
 }
 
 
