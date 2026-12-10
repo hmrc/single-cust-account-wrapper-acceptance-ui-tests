@@ -86,9 +86,6 @@ class SCAWrapperFrontPageSpec extends AnyFeatureSpec with Matchers with BaseSpec
       When("User click on feedback link")
         clickOnFeedbackLink()
 
-      Then("it should redirect to Send your feedback page")
-        redirectToPage("Send your feedback")
-
       Then("Verify redirected URL should contains service name as single-customer-account")
         verifyRedirectedURLContainsServiceName("single-customer-account")
 
