@@ -37,6 +37,15 @@ object GGLoginSteps {
         GGLoginPage.clickSubmitButton()
   }
 
+  def loginWithGGWithMTDITEnrolment(): Unit = {
+    GGLoginPage.navigateToAuthLoginStub()
+        GGLoginPage.enterRedirectURL()
+        GGLoginPage.selectConfidenceLevel()
+        GGLoginPage.enterNino()
+        GGLoginPage.selectMTDITEnrolment()
+        GGLoginPage.clickSubmitButton()
+  }
+
   def loginWithGGWithPTAEnrolment(): Unit = {
     GGLoginPage.navigateToAuthLoginStub()
         GGLoginPage.enterRedirectURL()
