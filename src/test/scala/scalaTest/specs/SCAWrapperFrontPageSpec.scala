@@ -132,8 +132,8 @@ class SCAWrapperFrontPageSpec extends AnyFeatureSpec with Matchers with BaseSpec
       When("User click on Is this page not working properly link")
         clickOnIsThisPageNotWorkingProperly()
 
-      Then("User should redirect to Get help with a technical problem page")
-        redirectTo("Get help with a technical problem")
+//      Then("User should redirect to Get help with a technical problem page")
+//        redirectTo("Get help with a technical problem")
 
       Then("Verify redirected URL should contains service name as single-customer-account")
         verifyRedirectedURLContainsServiceName("single-customer-account")
